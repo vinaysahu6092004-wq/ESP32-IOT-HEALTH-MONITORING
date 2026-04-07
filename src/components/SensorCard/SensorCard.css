@@ -1,0 +1,137 @@
+.sensor-card {
+  position: relative;
+  background: linear-gradient(145deg, #12121e 0%, #0d0d18 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+  cursor: default;
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sensor-card:hover {
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px color-mix(in srgb, var(--accent) 20%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Glow line */
+.card-glow-line {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+}
+
+/* Corners */
+.card-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: 0.5;
+}
+
+.card-corner.tl {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.card-corner.tr {
+  top: 10px;
+  right: 10px;
+  border-width: 2px 2px 0 0;
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.card-icon {
+  font-size: 20px;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.card-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* Value */
+.card-value-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.card-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.card-unit {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Progress */
+.card-progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.card-progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 60%, white)
+  );
+  transition: width 0.5s ease;
+}
+
+/* Labels */
+.card-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #374151;
+}
+
+/* Shimmer */
+.card-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03),
+    transparent,
+    rgba(0, 0, 0, 0.1)
+  );
+}

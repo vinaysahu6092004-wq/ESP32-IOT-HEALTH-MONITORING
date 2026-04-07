@@ -1,0 +1,156 @@
+.status-badge {
+  position: relative;
+  background: linear-gradient(145deg, #12121e 0%, #0d0d18 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+.status-badge:hover {
+  border-color: color-mix(in srgb, var(--status-color) 30%, transparent);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    0 0 40px var(--status-glow);
+}
+
+/* Background fill glow */
+.status-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--status-glow);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.status-glow-line {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--status-color), transparent);
+  opacity: 0.7;
+}
+
+.status-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--status-color);
+  border-style: solid;
+  opacity: 0.4;
+}
+.status-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+.status-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-radius: 0 3px 0 0; }
+
+/* Icon */
+.status-icon-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.status-icon {
+  font-size: 28px;
+  filter: drop-shadow(0 0 10px var(--status-color));
+  z-index: 2;
+  position: relative;
+  animation: icon-float 3s ease-in-out infinite;
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+.status-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--status-color);
+  opacity: 0.3;
+  animation: ring-pulse 2s ease-out infinite;
+}
+
+.ring-2 {
+  animation-delay: 1s;
+}
+
+@keyframes ring-pulse {
+  0%   { transform: scale(0.8); opacity: 0.4; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Text */
+.status-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.status-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--status-color);
+  text-shadow: 0 0 16px var(--status-color);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.status-desc {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.status-gas-raw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gas-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #374151;
+}
+
+.gas-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--status-color);
+}
+
+/* Status-specific pulse for DANGEROUS */
+.status-dangerous {
+  animation: danger-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes danger-pulse {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.15); }
+  50%       { border-color: rgba(239, 68, 68, 0.35); }
+}
