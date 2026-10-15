@@ -72,7 +72,7 @@ function App() {
   }, []); // ← Empty deps: connect ONCE, never reconnect on state change
 
   const getStatus = useCallback(() => {
-    if (data.gas < 1000) return "CLEAN";
+    if (data.gas < 1799) return "CLEAN";
     if (data.gas < 2000) return "MODERATE";
     return "DANGEROUS";
   }, [data.gas]);

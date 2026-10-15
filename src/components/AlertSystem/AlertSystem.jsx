@@ -3,9 +3,8 @@ import { playStatusChange, playTempChange } from "../../utils/SoundEngine";
 import "./AlertSystem.css";
 
 const TEMP_THRESHOLD = 35.0;
-const GAS_CLEAN = 1000;
+const GAS_CLEAN = 1799;
 const GAS_MODERATE = 2000;
-
 function getGasAlert(gas) {
   if (gas < GAS_CLEAN)
     return { level: "CLEAN", color: "#22c55e", leds: [1, 0, 0], label: "Air Clean", icon: "✦", blink: false };
